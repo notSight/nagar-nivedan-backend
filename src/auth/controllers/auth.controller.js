@@ -48,11 +48,16 @@ export const registerUser = async (req, res) => {
     await newUser.save();
 
     res
-      .cookie("token", token)
+      .cookie("token", token, {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 3600000, // 1 hour
+      })
       .status(201)
       .json({
         message: "User registered successfully",
-        User: { id: newUser._id, username, email, address: newUser.address },
+        User: { id: newUser._id, username, email, role: newUser.role, address: newUser.address },
       });
   } catch (error) {
     res.status(500).json({ message: "Error registering user", error });
@@ -84,9 +89,14 @@ export const loginUser = async (req, res) => {
     });
 
     res
-      .cookie("token", token)
+      .cookie("token", token, {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 3600000, // 1 hour
+      })
       .status(200)
-      .json({ message: "Login successful", User: { id: user._id, email: user.email, username: user.username, address: user.address || {} } });
+      .json({ message: "Login successful", User: { id: user._id, email: user.email, username: user.username, role: user.role, address: user.address || {} } });
   } catch (error) {
     res.status(500).json({ message: "Error logging in", error });
   }

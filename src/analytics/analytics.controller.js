@@ -1,4 +1,5 @@
 import Complaint from '../complaint/models/complant.model.js';
+import User from '../auth/models/user.model.js';
 
 export const getOverview = async (req, res) => {
   try {
@@ -19,7 +20,26 @@ export const getOverview = async (req, res) => {
       { $sort: { _id: 1 } }
     ]);
 
-    res.status(200).json({ success: true, data: { total, byStatus: byStatusAgg, byPriority: byPriorityAgg, recent } });
+    // Compute convenience counters for AdminDashboard
+    const statusMap = {};
+    byStatusAgg.forEach(s => { statusMap[s._id] = s.count; });
+    const resolvedCount = (statusMap['resolved'] || 0);
+    const activeCount = total - resolvedCount - (statusMap['rejected'] || 0);
+    const officerCount = await User.countDocuments({ role: 'municipal_officer' });
+
+    res.status(200).json({
+      success: true,
+      data: {
+        total,
+        totalComplaints: total,
+        activeComplaints: activeCount,
+        resolvedComplaints: resolvedCount,
+        officerCount,
+        byStatus: byStatusAgg,
+        byPriority: byPriorityAgg,
+        recent,
+      },
+    });
   } catch (err) {
     console.error('analytics getOverview error:', err);
     res.status(500).json({ success: false, message: 'Internal server error' });

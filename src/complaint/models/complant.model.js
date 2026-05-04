@@ -49,8 +49,8 @@ const complaintSchema = new mongoose.Schema(
     // priority will be set by ML later. Default 'normal'
     priority: {
       type: String,
-      enum: ["low", "normal", "high", "critical"],
-      default: "normal",
+      enum: ["Low", "Normal", "High", "Critical"],
+      default: "Normal",
     },
 
     mlScore: { type: Number, default: null }, // optional ML confidence/score
