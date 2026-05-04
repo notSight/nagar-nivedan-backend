@@ -36,7 +36,7 @@ export const registerComplaint = async (req, res) => {
     };
 
     try {
-      const mlServiceUrl = process.env.ML_SERVICE_URL || "http://127.0.0.1:5001";
+      const mlServiceUrl = process.env.ML_SERVICE_URL;
       const mlResponse = await axios.post(`${mlServiceUrl}/predict`, {
         category,
         complaint: description,

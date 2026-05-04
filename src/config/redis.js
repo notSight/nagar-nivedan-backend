@@ -5,10 +5,10 @@ dotenv.config();
 
 const redisClient = createClient({
     username: 'default',
-    password: process.env.REDIS_PASSWORD || 'XfgoRNCWn84oi4nDoJqhlZNy7mSIEKho',
+    password: process.env.REDIS_PASSWORD,
     socket: {
-        host: process.env.REDIS_HOST || 'redis-17686.c8.us-east-1-3.ec2.cloud.redislabs.com',
-        port: Number(process.env.REDIS_PORT) || 17686
+        host: process.env.REDIS_HOST,
+        port: Number(process.env.REDIS_PORT)
     }
 });
 
